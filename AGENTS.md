@@ -90,16 +90,12 @@ runs `npm run cf:types`, `npm run check`, `npm run build`, then `npm test` throu
 
 ## Dependencies & repo security
 
-- **Dependabot** (`.github/dependabot.yml`): monthly npm PRs on the 1st — one grouped PR for
-  minor/patch bumps, one per major — plus one grouped GitHub Actions PR. Workers Builds builds every
+- **Dependabot** (`.github/dependabot.yml`): monthly PRs on the 1st — one npm group for Astro and
+  Cloudflare, one for other minor/patch bumps, and one group for GitHub Actions. Workers Builds builds every
   PR branch (`wrangler versions upload`); that check and the **CI gate** are the merge gates, and
   merging deploys like any push to `main`.
 - **TypeScript majors are ignored** because `@astrojs/check` only accepts TypeScript `^5 || ^6`
   (v2.26.2). Drop the `ignore` entry once it supports 7.
-- **`overrides.miniflare.undici` in `package.json` is temporary** (v2.26.4): Miniflare 5 pins
-  `undici` 7.29.1 (three advisories, fixed in 7.30.1). It's scoped to `miniflare` so Astro keeps
-  `undici` 8 — never make it a top-level override. Remove it once `npm ls undici` shows Miniflare
-  shipping >= 7.30.1 itself, then confirm `npm audit` stays clean.
 - **`allowScripts` must list every installed `workerd` version.** Two are usually installed (root, via
   `@astrojs/cloudflare`'s vite plugin, and nested under `wrangler`). `npm install-scripts approve`
   keeps only one version per package and drops the other as "stale", so add the second entry by
