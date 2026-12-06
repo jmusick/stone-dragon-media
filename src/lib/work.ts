@@ -400,27 +400,27 @@ export const workProjects: WorkProject[] = [
       "Atmospheric artist site for the metal project Pneumaris, with streaming links and a dedicated music page.",
     ownedBySdm: false,
     thumb: "/work/pneumaris.webp",
-    thumbAlt: "Pneumaris website homepage with a hooded figure framed by a dark eclipse and the band name",
+    thumbAlt: "Pneumaris homepage featuring Reverie, with a sleeping stone face on the album cover and links to listen",
     shotDesc: "Band website with music players and a contact form.",
     cardSummary:
-      "A dark, atmospheric website for the metal project Pneumaris. Fans can listen through embedded music players, explore releases, and find the band’s music and social profiles.",
+      "A dark, atmospheric website for the metal project Pneumaris. Fans can play tracks on the site, explore releases, and find the band’s music and social profiles.",
     cardBullets: [
-      "Layered homepage artwork with a figure that turns toward the cursor, and a still version for reduced motion",
-      "Dedicated music page with album art, release details, and built-in streaming players",
+      "Homepage featuring the latest album, with cover art, streaming links, and a link to the track list",
+      "Discography with album and track artwork, release details, and a built-in SoundCloud player",
       "Contact form with spam protection",
       "One-click links out to all their music and social platforms, with accounts managed by our team",
       "Built-in visitor analytics to track traffic and engagement",
     ],
     title: "Pneumaris Band Website Case Study",
     description:
-      "How Stone Dragon Media designed and built an atmospheric website for the metal project Pneumaris, with a layered 3D homepage, a music catalog, and streaming players.",
+      "How Stone Dragon Media designed and built an atmospheric website for the metal project Pneumaris, with a homepage featuring the latest album and a full music catalog.",
     h1: "Pneumaris: An Atmospheric Website for a Metal Project",
-    heroDesc: "A layered 3D homepage, a catalog of releases, and every platform one click away.",
+    heroDesc: "A homepage featuring the latest album, a catalog of releases, and links to listen.",
     kind: "Band website",
     role: "Design, development, and social profile management",
-    platform: ["Astro", "Cloudflare Pages", "WebGL", "Web3Forms", "hCaptcha"],
+    platform: ["Astro", "Cloudflare Pages", "Cloudflare Turnstile", "SoundCloud"],
     overview:
-      "Pneumaris is a metal project with five releases so far: three albums, an EP, and a single. We designed and built the website, and our team manages its music and social profiles. The site has been updated with each new release since its first version in May 2026.",
+      "Pneumaris is a metal project whose discography includes albums, an EP, and a single. We designed and built the website, and our team manages its music and social profiles. The site has been updated with each new release since its first version in May 2026.",
     sections: [
       {
         heading: "The goal",
@@ -431,7 +431,7 @@ export const workProjects: WorkProject[] = [
       {
         heading: "Design",
         paragraphs: [
-          "The site is dark and cinematic. The homepage layers a fixed environment behind a curved character surface that turns toward the mouse, with optional tilt on phones. Visitors who prefer reduced motion, or whose browsers can't run WebGL, see a still version, and a pause control stops the motion at any time.",
+          "The latest album sets the tone for the homepage. Its cover sits alongside a short introduction and links to Spotify, Apple Music, SoundCloud, and the full track list.",
         ],
       },
       {
@@ -440,10 +440,10 @@ export const workProjects: WorkProject[] = [
         bullets: [
           "A homepage featuring the latest release, with a wallpaper preview",
           "A music page with every release's cover, type, release date, description, and track count",
-          "Embedded Spotify players for each release, with a SoundCloud fallback, and a lightbox for cover art",
-          "An extras page with a free desktop wallpaper download",
+          "A SoundCloud-powered track player, streaming links for each release, and a lightbox for album and track artwork",
+          "An extras page with two free desktop wallpapers",
           "Links to Spotify, Apple Music, SoundCloud, YouTube, TikTok, X, Instagram, and Facebook in the header",
-          "A contact form protected by hCaptcha and a hidden spam trap",
+          "A contact form protected by Cloudflare Turnstile",
         ],
       },
       {
@@ -462,13 +462,13 @@ export const workProjects: WorkProject[] = [
     gallery: [
       {
         src: "/work/pneumaris-music.webp",
-        alt: "Pneumaris music page showing the Anathema album cover, release details, and description",
-        caption: "The music page, newest release first.",
+        alt: "Pneumaris Music page showing the discography navigation, Reverie album cover, and streaming links",
+        caption: "Reverie leads the discography, with links to listen on Spotify, Apple Music, and SoundCloud.",
       },
       {
         src: "/work/pneumaris-extras.webp",
-        alt: "Pneumaris extras page with a dark desktop wallpaper preview",
-        caption: "The extras page and its free wallpaper.",
+        alt: "Pneumaris Extras page showing the Eclipsed skyline wallpaper with a dark moon above gothic spires",
+        caption: "Eclipsed skyline, one of two free desktop wallpapers on the Extras page.",
       },
     ],
     services: [
