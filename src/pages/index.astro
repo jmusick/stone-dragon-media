@@ -3,11 +3,11 @@ import { Icon } from "astro-icon/components";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import PageHero from "../components/PageHero.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { serviceCategories } from "../lib/services";
 import { socialProfileUrls } from "../lib/social";
 import { inPersonCities, inPersonAreaServed, remoteCoverage, joinList } from "../lib/service-area";
-import { featuredWork } from "../lib/work";
 
 export const prerender = true;
 
@@ -59,17 +59,6 @@ export const prerender = true;
         margin: 0 0 0.25rem;
       }
 
-      .services-more {
-        max-width: 68ch;
-        margin: 1.4rem 0 0;
-      }
-
-      .work-shots {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-
       .hero-note {
         flex-basis: 100%;
         margin: 0.5rem 0 0;
@@ -82,8 +71,10 @@ export const prerender = true;
         max-width: 34rem;
       }
 
+      /* Six short columns on desktop, two on a phone: every city stays listed (it matches areaServed)
+         without the list outweighing the work above it. */
       .areas-list {
-        columns: 5 11rem;
+        columns: 6 8.5rem;
         column-gap: 2rem;
         margin: 1.6rem 0 1.8rem;
         padding: 1.4rem 0;
@@ -93,15 +84,14 @@ export const prerender = true;
       }
 
       .areas-list li {
-        padding: 0.2rem 0;
+        padding: 0.1rem 0;
         font-weight: 600;
         color: #fff;
         break-inside: avoid;
       }
 
       @media (max-width: 1100px) {
-        .services,
-        .work-shots {
+        .services {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
@@ -138,11 +128,10 @@ export const prerender = true;
 
     <div class="page">
       <section class="section" id="services">
-        <h2 class="section-title">Our Web Design &amp; Digital Services</h2>
+        <h2 class="section-title">Our web design &amp; digital services</h2>
         <div class="services">
           {serviceCategories.map((category) => (
             <article class="card">
-              <Icon class="icon" name={category.icon} aria-hidden="true" />
               <h3><a href={`/services/${category.slug}/`}>{category.name}</a></h3>
               <p>{category.summary}</p>
               <ul>
@@ -153,31 +142,17 @@ export const prerender = true;
             </article>
           ))}
         </div>
-        <p class="services-more">
-          See the full breakdown on our <a href="/services/">services page</a>, browse
-          <a href="/work/">recent projects</a> in our portfolio, or read more
-          <a href="/about/">about Stone Dragon Media</a> and the
-          <a href="/products/">products we build</a>.
-        </p>
       </section>
 
       <section class="section" id="recent-work">
-        <h2 class="section-title">Recent Work</h2>
-        <div class="work-shots">
-          {featuredWork.map(({ slug, thumb, thumbAlt, name, shotDesc }) => (
-            <a class="shot" href={`/work/${slug}/`}>
-              <img src={thumb} alt={thumbAlt} loading="lazy" width="1180" height="615" />
-              <span class="shot-name">{name}</span>
-              <span class="shot-desc">{shotDesc}</span>
-            </a>
-          ))}
-        </div>
+        <h2 class="section-title">Recent work</h2>
+        <FeaturedWork />
       </section>
     </div>
 
     <section class="band" id="areas-served">
       <div class="band-inner">
-        <h2>Areas We Serve</h2>
+        <h2>Areas we serve</h2>
         <p>
           Stone Dragon Media is based in Sandusky, Ohio. We work on site with businesses across
           Sandusky, Erie County, and the surrounding communities:

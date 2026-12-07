@@ -3,9 +3,9 @@ import { Icon } from "astro-icon/components";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import PageHero from "../../components/PageHero.astro";
+import FeaturedWork from "../../components/FeaturedWork.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { serviceCategories } from "../../lib/services";
-import { featuredWork } from "../../lib/work";
 
 export const prerender = true;
 ---
@@ -63,22 +63,34 @@ export const prerender = true;
         margin: 0 0 0.25rem;
       }
 
-      /* Real portfolio screenshots, reused from /work at their native 1180x615. Below the fold —
-         keep them lazy with explicit dimensions so LCP and CLS are unaffected. */
-      .work-shots {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
+      /* Pricing options as a plain two-column list (name, then what it means), so this section
+         reads differently from the category cards above it. */
+      .pricing-list {
+        max-width: 60rem;
+        margin: 0;
+        border-top: 1px solid var(--seam);
       }
 
-      .proof-more {
-        margin: 1.4rem 0 0;
+      .pricing-list > div {
+        display: grid;
+        grid-template-columns: 16rem minmax(0, 1fr);
+        gap: 0.5rem 2rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--seam);
       }
 
-      .pricing-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1rem;
+      .pricing-list dt {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--slate);
+      }
+
+      .pricing-list dd {
+        max-width: 62ch;
+        margin: 0;
+        color: var(--ink);
       }
 
       .pricing-note {
@@ -86,15 +98,9 @@ export const prerender = true;
         margin: 1.4rem 0 0;
       }
 
-      @media (max-width: 1100px) {
-        .work-shots {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
       @media (max-width: 920px) {
         .categories,
-        .pricing-grid {
+        .pricing-list > div {
           grid-template-columns: 1fr;
         }
       }
@@ -107,7 +113,7 @@ export const prerender = true;
     <PageHero
       image="/services-header.webp"
       alt="Stone Dragon Media digital services — web design, development, marketing, and consulting"
-      title="Web Design & Development Services in Sandusky, Ohio"
+      title="Web design & development services in Sandusky, Ohio"
       desc="Website design, custom applications, marketing, hosting, branding, and practical technology advice."
       crumbs={[{ name: "Services" }]}
       position="center 70%"
@@ -117,11 +123,10 @@ export const prerender = true;
       <p class="lead">Need a new website, help maintaining an existing one, or software for your business? Explore our services below. We work in person across Erie County and northern Ohio, from Toledo to Cleveland, and remotely with clients anywhere.</p>
 
       <section class="section">
-        <h2 class="section-title">What We Do</h2>
+        <h2 class="section-title">What we do</h2>
         <div class="categories">
           {serviceCategories.map((category) => (
             <article class="card" id={category.slug}>
-              <Icon class="icon" name={category.icon} aria-hidden="true" />
               <h3><a href={`/services/${category.slug}/`}>{category.name}</a></h3>
               <p>{category.summary}</p>
               <ul>
@@ -134,53 +139,41 @@ export const prerender = true;
       </section>
 
       <section class="section">
-        <h2 class="section-title">Recent Work</h2>
-        <div class="work-shots">
-          {featuredWork.map(({ slug, thumb, thumbAlt, name, shotDesc }) => (
-            <a class="shot" href={`/work/${slug}/`}>
-              <img src={thumb} alt={thumbAlt} loading="lazy" width="1180" height="615" />
-              <span class="shot-name">{name}</span>
-              <span class="shot-desc">{shotDesc}</span>
-            </a>
-          ))}
-        </div>
-        <p class="proof-more">See the full breakdown of each build on our <a href="/work/">work page</a>.</p>
+        <h2 class="section-title">Recent work</h2>
+        <FeaturedWork />
       </section>
 
       <section class="section">
-        <h2 class="section-title">How Much Does a Website Cost?</h2>
+        <h2 class="section-title">How much does a website cost?</h2>
         <p class="lead">
           Pricing depends on your project&rsquo;s scope, timeline, and support needs. We offer one-time
           development, managed plans, and custom payment arrangements. Tell us your goals and budget,
           and we&rsquo;ll discuss the options.
         </p>
-        <div class="pricing-grid">
-          <article class="card">
-            <Icon class="icon" name="lucide:badge-dollar-sign" aria-hidden="true" />
-            <h3>One-Time Development</h3>
-            <p>
+        <dl class="pricing-list">
+          <div>
+            <dt>One-time development</dt>
+            <dd>
               Pay a one-time development fee. Once payment is complete, the code and its license
               transfer to you, with no ongoing development subscription or dependency on us.
               We&rsquo;ll discuss hosting and ongoing support separately when planning your project.
-            </p>
-          </article>
-          <article class="card">
-            <Icon class="icon" name="lucide:calendar-clock" aria-hidden="true" />
-            <h3>Managed Plans with Low Upfront Costs</h3>
-            <p>
+            </dd>
+          </div>
+          <div>
+            <dt>Managed plans with low upfront costs</dt>
+            <dd>
               A professionally built and managed website or application, with little to no upfront
               payment and costs spread across monthly or yearly payments.
-            </p>
-          </article>
-          <article class="card">
-            <Icon class="icon" name="lucide:puzzle" aria-hidden="true" />
-            <h3>Custom Arrangements</h3>
-            <p>
+            </dd>
+          </div>
+          <div>
+            <dt>Custom arrangements</dt>
+            <dd>
               Combine development, hosting, and ongoing support in a plan built around your
               business needs.
-            </p>
-          </article>
-        </div>
+            </dd>
+          </div>
+        </dl>
         <p class="pricing-note">
           Not sure which of these fits? Reach out for a free, no-obligation quote and we&rsquo;ll
           walk through the options together.

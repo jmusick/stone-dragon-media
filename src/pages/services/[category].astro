@@ -103,11 +103,6 @@ const siblings = serviceCategories.filter((other) => other.slug !== category.slu
         gap: 1rem;
       }
 
-      .related-more {
-        max-width: 68ch;
-        margin: 1.4rem 0 0;
-      }
-
       @media (max-width: 920px) {
         .related-grid {
           grid-template-columns: 1fr;
@@ -144,7 +139,6 @@ const siblings = serviceCategories.filter((other) => other.slug !== category.slu
       <div class="services">
         {category.services.map((service) => (
           <article class="card service-card" id={service.id}>
-            <Icon class="icon" name={service.icon} aria-hidden="true" />
             <h2>{service.name}</h2>
             <p>{service.summary}</p>
             <ul>
@@ -155,21 +149,16 @@ const siblings = serviceCategories.filter((other) => other.slug !== category.slu
       </div>
 
       <section class="section">
-        <h2 class="section-title">Other Services</h2>
+        <h2 class="section-title">Other services</h2>
         <div class="related-grid">
           {siblings.map((other) => (
             <article class="card">
-              <Icon class="icon" name={other.icon} aria-hidden="true" />
               <h3><a href={`/services/${other.slug}/`}>{other.name}</a></h3>
               <p>{other.summary}</p>
               <a class="card-link" href={`/services/${other.slug}/`}>Explore {other.name}</a>
             </article>
           ))}
         </div>
-        <p class="related-more">
-          See everything we offer on our <a href="/services/">services overview</a>, or browse
-          <a href="/work/">recent projects</a> in our portfolio.
-        </p>
       </section>
     </div>
 

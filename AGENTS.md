@@ -250,7 +250,8 @@ Actively worked for local SEO, targeting "Sandusky Ohio web design" and the regi
   card, its `/work/<slug>/` case study (copy, "at a glance" facts, gallery, linked services), and the
   JSON-LD on both (`CollectionPage` on `/work`; `WebPage` about the project's `WebSite`/`WebApplication`
   on each case study), plus the `/sitemap` entries. Its ordered `featuredWork` list feeds the Recent
-  Work tiles on `/` and `/services/`, using each project's `shotDesc` and thumbnail metadata. Unknown
+  work block on `/` and `/services/` (`src/components/FeaturedWork.astro`): the first project leads at
+  full width with its `cardSummary`, the rest are tiles with their `shotDesc`. Unknown
   featured slugs fail the build. Slugs double as `/work` card anchor ids and are linked from `/`,
   `/services`, and `/products` — renaming means updating those. A project's
   `services` reference `src/lib/services.ts` by category slug and service id; a stale reference fails
@@ -297,7 +298,7 @@ and optionally a full-bleed `.band` → then a **sibling** `<div class="footer-w
 **`PageHero` renders the page's only `<h1>`** (plus the breadcrumb trail on subpages, from its
 `crumbs` prop — Home is added automatically), so a page using it must not add another. Its default
 slot is the hero's button row. The shared building blocks — `.page`, `.section`/`.section-title`,
-`.lead`, `.card` (chamfered corner + optional `.icon` watermark), `.card-link`, `.shot` (portfolio
+`.lead`, `.card` (chamfered corner), `.card-link`, `.shot` (portfolio
 screenshot tile), `.band`/`.cta-band` — live in `public/universal.css`; a page's own `<style>` only
 holds its grid/layout rules. Don't re-skin those blocks per page.
 
@@ -322,6 +323,12 @@ The page background is a solid `--stone`; `--ink-soft` and `--lake` both clear 4
 `--stone-face` cards. The facet — `--cut` on card corners, `--cleave` on the hero's bottom edge and a
 band's top edge — is the site's one decorative device; keep it to those. Body copy links are styled by
 `.page p a`/`.page li a` (not `.button`/nav).
+
+**Cards are for sets of real items** (service categories, portfolio entries), not for every section:
+pricing on `/services/` is a `<dl>`, the case-study services are a plain list, and `/about`'s aside shows
+the two products we run (screenshots) rather than fact cards. Cards carry no icon watermark.
+**Headings (`h1`–`h3`, including the `h1` strings in `services.ts`/`work.ts`) are sentence case**;
+nav items and button labels stay Title Case. Page `<title>`s are SEO strings and keep their own casing.
 
 **Fonts:** marketing headings (`h1`–`h3`) use Schibsted Grotesk bold (`--font-display`) and
 everything else uses Archivo at normal width (`--font`), both linked in `BaseLayout`

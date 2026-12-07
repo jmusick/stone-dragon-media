@@ -1,0 +1,28 @@
+---
+/*
+ * The Recent Work block on / and /services/. featuredWork's first project leads at full width with
+ * its card summary; the rest show as screenshot tiles. Below the fold, so every image stays lazy
+ * with explicit dimensions.
+ */
+import { featuredWork, workProjects } from "../lib/work";
+
+const [lead, ...rest] = featuredWork;
+---
+
+<div class="work-feature">
+	<a class="shot shot-lead" href={`/work/${lead.slug}/`}>
+		<img src={lead.thumb} alt={lead.thumbAlt} loading="lazy" width="1180" height="615" />
+		<span>
+			<span class="shot-name">{lead.name}</span>
+			<span class="shot-desc">{lead.cardSummary}</span>
+		</span>
+	</a>
+	{rest.map(({ slug, thumb, thumbAlt, name, shotDesc }) => (
+		<a class="shot" href={`/work/${slug}/`}>
+			<img src={thumb} alt={thumbAlt} loading="lazy" width="1180" height="615" />
+			<span class="shot-name">{name}</span>
+			<span class="shot-desc">{shotDesc}</span>
+		</a>
+	))}
+</div>
+<div class="work-all"><a class="card-link" href="/work/">See all {workProjects.length} projects</a></div>

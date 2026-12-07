@@ -1,15 +1,22 @@
 ---
-import { Icon } from "astro-icon/components";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import PageHero from "../components/PageHero.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { workProjects } from "../lib/work";
 
 export const prerender = true;
 
 const currentYear = new Date().getFullYear();
 const codingStartYear = 1998;
 const yearsExperience = currentYear - codingStartYear;
+
+// The two products Stone Dragon Media runs itself, named in the prose and linked to /products.
+const ownProducts = ["firelands-current", "tagstash"].map((slug) => {
+  const project = workProjects.find((project) => project.slug === slug);
+  if (!project) throw new Error(`about.astro: unknown project ${slug}`);
+  return project;
+});
 ---
 
 <BaseLayout
@@ -42,10 +49,11 @@ const yearsExperience = currentYear - codingStartYear;
       }
     })} />
     <style>
-      /* Prose on the left at reading width; the three quick facts stand beside it. */
+      /* Prose on the left at reading width; beside it, the two products we run ourselves, which the
+         prose names. Real screenshots rather than restating the copy in cards. */
       .about-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 20rem;
+        grid-template-columns: minmax(0, 1fr) 26rem;
         gap: clamp(2rem, 5vw, 4.5rem);
         align-items: start;
       }
@@ -79,17 +87,24 @@ const yearsExperience = currentYear - codingStartYear;
         margin-top: 1.8rem;
       }
 
-      .facts {
+      .own-work {
         display: grid;
-        gap: 1rem;
-      }
-
-      .facts .card h2 {
-        font-size: 1.15rem;
+        gap: 2rem;
       }
 
       @media (max-width: 920px) {
         .about-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .own-work {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .own-work {
           grid-template-columns: 1fr;
         }
       }
@@ -102,7 +117,7 @@ const yearsExperience = currentYear - codingStartYear;
     <PageHero
       image="/about-header.webp"
       alt="Desk workspace with design sketches and a laptop, representing how Stone Dragon Media plans and builds client projects"
-      title="A Web Design Agency in Sandusky, Ohio"
+      title="A web design agency in Sandusky, Ohio"
       desc="We design websites, build business applications, and help you choose the technology to support your work."
       crumbs={[{ name: "About" }]}
       position="center 70%"
@@ -137,22 +152,14 @@ const yearsExperience = currentYear - codingStartYear;
           </div>
         </div>
 
-        <aside class="facts" aria-label="At a glance">
-          <div class="card">
-            <Icon class="icon" name="lucide:map-pin" aria-hidden="true" />
-            <h2>Based in Sandusky, OH</h2>
-            <p>Serving Sandusky, Erie County, and the surrounding area in person, plus remote clients anywhere.</p>
-          </div>
-          <div class="card">
-            <Icon class="icon" name="lucide:history" aria-hidden="true" />
-            <h2>{yearsExperience} Years of Experience</h2>
-            <p>IT and development experience spanning websites, applications, and infrastructure.</p>
-          </div>
-          <div class="card">
-            <Icon class="icon" name="lucide:shield" aria-hidden="true" />
-            <h2>Support After Launch</h2>
-            <p>Software updates, security checks, and ongoing improvements as your website needs change.</p>
-          </div>
+        <aside class="own-work" aria-label="Products we run">
+          {ownProducts.map(({ slug, thumb, thumbAlt, name, shotDesc }) => (
+            <a class="shot" href={`/products/#${slug}`}>
+              <img src={thumb} alt={thumbAlt} loading="lazy" width="1180" height="615" />
+              <span class="shot-name">{name}</span>
+              <span class="shot-desc">{shotDesc}</span>
+            </a>
+          ))}
         </aside>
       </div>
     </div>

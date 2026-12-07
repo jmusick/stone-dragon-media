@@ -86,7 +86,7 @@ export const workProjects: WorkProject[] = [
     title: "Firelands Current News Website Case Study",
     description:
       "How Stone Dragon Media designed and built Firelands Current, a digital newspaper for Sandusky, Ohio, with local news, an events calendar, reader discussions, and newsroom tools.",
-    h1: "Firelands Current: A Digital Newspaper for Sandusky and the Firelands",
+    h1: "Firelands Current: a digital newspaper for Sandusky and the Firelands",
     heroDesc: "Local news, an events calendar, reader discussions, and the newsroom tools behind them.",
     kind: "Digital newspaper",
     role: "Design, development, hosting, and publishing. We own and operate the publication.",
@@ -175,7 +175,7 @@ export const workProjects: WorkProject[] = [
     title: "JD Musick Artist Website Case Study",
     description:
       "How Stone Dragon Media built an album website for blues and soul artist JD Musick, with a full tracklist, streaming links, and a protected booking contact form.",
-    h1: "JD Musick: An Album Website for a Blues and Soul Artist",
+    h1: "JD Musick: an album website for a blues and soul artist",
     heroDesc: "A launch site for the debut record The Road Still Knows, styled from its cover art.",
     kind: "Musician website",
     role: "Design, development, and hosting setup",
@@ -255,7 +255,7 @@ export const workProjects: WorkProject[] = [
     title: "Simon Rook Author Website Case Study",
     description:
       "How Stone Dragon Media built an author website for Simon Rook and the launch of The Stoic Mind for Overthinkers, with book pages, structured data, and consent-based analytics.",
-    h1: "Simon Rook: An Author Website for a Book Launch",
+    h1: "Simon Rook: an author website for a book launch",
     heroDesc: "A site built around The Stoic Mind for Overthinkers, ready for the next title.",
     kind: "Author website",
     role: "Design, development, and hosting setup",
@@ -334,7 +334,7 @@ export const workProjects: WorkProject[] = [
     title: "Dorian Black Music Website Case Study",
     description:
       "How Stone Dragon Media designed and built a neon-styled website for synth-pop artist Dorian Black and the debut album After Tonight.",
-    h1: "Dorian Black: A Neon Launch Site for a Synth-Pop Album",
+    h1: "Dorian Black: a neon launch site for a synth-pop album",
     heroDesc: "A late-night design system and album site for the twelve-track debut After Tonight.",
     kind: "Musician website",
     role: "Design system, development, and hosting setup",
@@ -414,7 +414,7 @@ export const workProjects: WorkProject[] = [
     title: "Pneumaris Band Website Case Study",
     description:
       "How Stone Dragon Media designed and built an atmospheric website for the metal project Pneumaris, with a homepage featuring the latest album and a full music catalog.",
-    h1: "Pneumaris: An Atmospheric Website for a Metal Project",
+    h1: "Pneumaris: an atmospheric website for a metal project",
     heroDesc: "A homepage featuring the latest album, a catalog of releases, and links to listen.",
     kind: "Band website",
     role: "Design, development, and social profile management",
@@ -499,7 +499,7 @@ export const workProjects: WorkProject[] = [
     title: "Tagstash Bookmarking App Case Study",
     description:
       "How Stone Dragon Media built and runs Tagstash, a tag-first bookmarking web app with paid plans, public profiles, and a companion Firefox extension.",
-    h1: "Tagstash: A Tag-First Bookmarking App and Firefox Extension",
+    h1: "Tagstash: a tag-first bookmarking app and Firefox extension",
     heroDesc: "A subscription web app and browser extension we designed, built, and operate ourselves.",
     kind: "Web application and browser extension",
     role: "Product design, development, and operations. We own and run the service.",
@@ -560,7 +560,7 @@ export const workProjects: WorkProject[] = [
 ];
 
 /** Ordered projects shown in the Recent Work grids on / and /services. */
-export const featuredWork: WorkProject[] = ["simon-rook", "firelands-current", "pneumaris", "tagstash"].map((slug) => {
+export const featuredWork: WorkProject[] = ["firelands-current", "simon-rook", "pneumaris", "tagstash"].map((slug) => {
   const project = workProjects.find((project) => project.slug === slug);
   if (!project) throw new Error(`work.ts: featuredWork references unknown project ${slug}`);
   return project;

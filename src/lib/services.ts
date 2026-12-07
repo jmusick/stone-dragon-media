@@ -39,7 +39,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Web Design & App Development in Sandusky, OH",
     description:
       "Custom websites, eCommerce, landing pages, client portals, internal tools, and API integrations built for speed and reliability by Stone Dragon Media in Sandusky, Ohio.",
-    h1: "Web Design & Application Development in Sandusky, Ohio",
+    h1: "Web design & application development in Sandusky, Ohio",
     intro:
       "Help visitors understand your business, shop online, or contact you. We build custom websites and applications with attention to speed, accessibility, and maintenance. We work in person across Erie County and northern Ohio, and remotely with clients anywhere.",
     heroDesc: "Help customers find information and buy online, and give your team tools for daily work.",
@@ -78,7 +78,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "SEO, PPC & Analytics Services in Sandusky, OH",
     description:
       "Search engine optimization, pay-per-click management, social and email campaigns, conversion tracking, and custom reporting dashboards from Stone Dragon Media in Sandusky, Ohio.",
-    h1: "Digital Marketing & Analytics in Sandusky, Ohio",
+    h1: "Digital marketing & analytics in Sandusky, Ohio",
     intro:
       "We plan search, advertising, social media, and email campaigns around your audience. Tracking and reporting help you see what brings traffic and inquiries, so you can make informed decisions about your budget.",
     heroDesc: "Help customers find your business and understand which campaigns bring results.",
@@ -117,7 +117,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Website Hosting & Security in Sandusky, OH",
     description:
       "Managed hosting, domain and SSL management, cloud and VPS setup, security hardening, uptime monitoring, backups, and ongoing maintenance plans from Stone Dragon Media in Sandusky, Ohio.",
-    h1: "Website Hosting, Security & Maintenance in Sandusky, Ohio",
+    h1: "Website hosting, security & maintenance in Sandusky, Ohio",
     intro:
       "Your website needs care after launch. We configure hosting, maintain software, monitor availability, and plan backups and recovery to help you keep it running.",
     heroDesc: "Website hosting, updates, monitoring, and backup planning for ongoing site care.",
@@ -156,7 +156,7 @@ export const serviceCategories: ServiceCategory[] = [
     title: "Branding & Digital Strategy in Sandusky, OH",
     description:
       "Logo and brand identity design, style guides, color and typography systems, and help choosing technology and planning projects from Stone Dragon Media in Sandusky, Ohio.",
-    h1: "Branding, Design & Digital Strategy in Sandusky, Ohio",
+    h1: "Branding, design & digital strategy in Sandusky, Ohio",
     intro:
       "Give your business a consistent look across your website, print materials, and digital content. We also help you choose platforms, plan projects, and improve the processes behind your work.",
     heroDesc: "A consistent visual identity and practical advice on technology and project planning.",
