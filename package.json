@@ -23,8 +23,8 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/sitemap": "^3.7.7",
-    "@iconify-json/lucide": "^1.2.164",
-    "@iconify-json/simple-icons": "^1.2.105",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/simple-icons": "^1.2.107",
     "astro": "^7.4.14",
     "astro-icon": "^1.1.5"
   },
